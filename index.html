@@ -133,25 +133,24 @@
       <p class="section-kicker">01 / Overview</p>
       <h2>Engineering interests and approach</h2>
       <p class="lead">
-        I am particularly interested in practical engineering problems that combine electronics,
-        embedded programming, and system-level design. I value understanding why a design works,
-        validating it through measurement, and improving it when real-world behavior differs from
-        theoretical expectations.
-      </p>
-      <p class="intro">
         I'm an Electrical Engineering student at Brigham Young University with interests in embedded systems,
-        power electronics, automation, and process control. My technical experience spans C/C++, BLE and
-        Bluetooth integration, circuit modeling and simulation with NGspice, breadboard prototyping, and
-        laboratory testing with oscilloscopes. I enjoy working across the boundary between hardware and
-        software, taking ideas from initial concepts through circuit design, prototyping, and testing.
-        Beyond academic coursework, I have pursued projects such as Ripple Case, a hearing-assistance device
+        power electronics, automation, and process controls. My technical experience spans C/C++, Platformio microcontroller development, circuit modeling and simulation with NGspice, breadboard prototyping, and
+        laboratory testing with oscilloscopes. I'm currently on track for an internship with J-U-B Engineers this summer as a process control engineer, supervising and designing industrial controls for 
+        water management. I enjoy working across the boundary between hardware and
+        software, taking ideas from initial concepts through circuit design, prototyping, and testing. I believe that failing quickly and correcting quickly leads to success, especially when prototyping. Relevant coursework
+        includes Electronic Circuits I, Signals and Systems, and Embedded Programming.
+        Beyond academic coursework, I have pursued projects such as Ripple Case, an entrepreneurial venture based on an IoT hearing-assistance device
         designed to help individuals with hearing loss navigate overstimulating audio environments, and a
         custom drone developed as a personal engineering project.
+        I am particularly interested in practical engineering problems that combine electronics,
+        embedded programming, and system-level design. I don't need to understand how every detail of a system works, but I love understanding the necessary pieces to integrate systems together.
+        I value analyzing why a design works, validating it through measurement, and improving it when real-world behavior differs from
+        theoretical expectations.
       </p>
       <div class="meta-grid">
         <div class="meta"><strong>Areas of interest</strong><span>Embedded systems, power electronics, automation, process control</span></div>
         <div class="meta"><strong>Technical experience</strong><span>C/C++, BLE/Bluetooth, NGspice, breadboarding, oscilloscope testing</span></div>
-        <div class="meta"><strong>Design approach</strong><span>Analyze, simulate, prototype, measure, and revise</span></div>
+        <div class="meta"><strong>Design approach</strong><span>Ideate, Implement, Test, Iterate</span></div>
       </div>
     </section>
 
@@ -159,9 +158,8 @@
       <p class="section-kicker">02 / Coursework</p>
       <h2>EC EN 340 — Electronic Circuit Design I</h2>
       <p class="lead">
-        These artifacts document several stages of my EC EN 340 work, from analog circuit design
-        and experimental characterization to a transmitter circuit and a fabricated printed circuit
-        board. Together, they demonstrate circuit analysis, simulation, laboratory measurement,
+        These artifacts document several stages of my EC EN 340 work, from simulated analog circuit design
+        to a fabricated printed circuit board. Together, they demonstrate skills in circuit analysis, simulation, laboratory measurement,
         component research, and PCB layout.
       </p>
 
@@ -170,7 +168,7 @@
         <div class="meta-grid">
           <div class="meta"><strong>Problem</strong><span>Design a circuit that filters and amplifies a target frequency band for a laser-tag receiver.</span></div>
           <div class="meta"><strong>Contribution</strong><span>Developed and evaluated the receiver's filter and amplifier stages in NGspice.</span></div>
-          <div class="meta"><strong>Result</strong><span>Produced a cascaded amplifier/filter design and used simulation to examine its frequency response.</span></div>
+          <div class="meta"><strong>Result</strong><span>Produced a cascaded amplifier/filter design per lab parameters and used simulation software to examine its frequency response.</span></div>
           <div class="meta"><strong>Demonstrates</strong><span>Analog circuit design, filter analysis, gain and bandwidth tradeoffs, and simulation.</span></div>
         </div>
         <p>
@@ -182,7 +180,7 @@
         </p>
         <p>
           I used NGspice to evaluate the response and to compare alternative feedback configurations.
-          The design was then carried into a physical breadboard implementation for laboratory testing.
+          The design was then carried into a physical breadboard implementation for laboratory testing (see artifact 2).
         </p>
         <div class="gallery">
           <figure>
@@ -204,28 +202,25 @@
         <h3>Artifact 2: Receiver breadboard implementation and testing</h3>
         <div class="meta-grid">
           <div class="meta"><strong>Problem</strong><span>Translate the simulated receiver design into a working physical circuit.</span></div>
-          <div class="meta"><strong>Contribution</strong><span>Built and tested the breadboard circuit, including the second filter stage and second op-amp.</span></div>
+          <div class="meta"><strong>Contribution</strong><span>Built and tested the breadboard circuit, particularly the power system and first Op Amp cascade.</span></div>
           <div class="meta"><strong>Result</strong><span>Completed the second-stage filter and collected experimental data from the final breadboard.</span></div>
           <div class="meta"><strong>Demonstrates</strong><span>Prototyping, laboratory instrumentation, troubleshooting, and comparison of measured and simulated behavior.</span></div>
         </div>
         <p>
           After developing the schematic, I assembled the circuit on a breadboard and tested it using
-          laboratory equipment. The final breadboard implementation included the second filter stage
-          with a second op-amp. I collected measurement data to evaluate the circuit's behavior.
+          laboratory equipment (waveform generator, multimeter, power supply, and oscilloscope). The final breadboard implementation included the second filter stage
+          with a second op-amp. I collected measurement data to evaluate the circuit's behavior in various phases of development. I started by building the power supply, then moved to the first
+          Op Amp and then the second Op Amp. I unfortunately burned 2 Op Amps during the second phase of prototyping, but I found my issue with the gain and corrected.
         </p>
         <p>
           This stage connected the theoretical and simulated design to a physical implementation.
           It also provided an opportunity to observe how real components and wiring affect circuit
-          behavior.
+          behavior, such as component tolerances and test bench devicesd.
         </p>
         <div class="gallery">
           <figure>
             <img src="IMG_2369.jpeg" alt="Receiver circuit breadboard">
             <figcaption>Receiver breadboard implementation.</figcaption>
-          </figure>
-          <figure>
-            <img src="IMG_2370.jpeg" alt="Circuit prototype on a small blue prototyping board">
-            <figcaption>Additional circuit prototype used during the laboratory work.</figcaption>
           </figure>
           <figure>
             <img src="Receiver output — FFT magnitude spectrum.png" />
@@ -244,14 +239,14 @@
         </div>
         <p>
           The transmitter controls the light-pulse frequency emitted by the laser-tag gun. The
-          resistance connected to the driver's RESET pin affects the pulse behavior. I worked with
+          resistance connected to the driver's RESET pin affects the current passing through the LED. I worked with
           a CAT4104 LED driver on a breakout board and tested the circuit using the available test
           points, checking that the current through the LED was appropriate.
         </p>
         <p>
           This work strengthened my ability to read component datasheets, especially pin assignments
           and input constraints. It also reinforced the value of dividing a larger project into
-          parallel tasks and coordinating with a teammate.
+          parallel tasks and coordinating with a teammate, as my lab partner did a lot of this portion of the lab.
         </p>
         <div class="gallery">
           <figure>
@@ -274,7 +269,7 @@
         <div class="meta-grid">
           <div class="meta"><strong>Problem</strong><span>Estimate the diode parameters saturation current (I<sub>S</sub>), ideality factor (n), and series resistance (R<sub>S</sub>).</span></div>
           <div class="meta"><strong>Contribution</strong><span>Designed a test circuit, collected voltage measurements, calculated current, and interpolated the resulting data.</span></div>
-          <div class="meta"><strong>Result</strong><span>Predicted diode parameters and checked the predictions against a separate simulated test circuit.</span></div>
+          <div class="meta"><strong>Result</strong><span>Predicted diode parameters using Python and checked the predictions against a separate simulated test circuit.</span></div>
           <div class="meta"><strong>Demonstrates</strong><span>Device characterization, measurement-based modeling, data interpolation, and simulation validation.</span></div>
         </div>
         <p>
@@ -363,20 +358,23 @@
           required revisions are not yet known.
         </div>
       </article>
+      <article class="artifact" id="final-design">
+        <p><b>Add information for the final soldering of components, testing, and hardware debugging.</b></p>
+      </article>
     </section>
 
     <section id="ripple" class="section-card">
-      <p class="section-kicker">03 / Innovation project</p>
+      <p class="section-kicker">03 / Crocker Innovation Fellowship project</p>
       <h2>Ripple Case</h2>
       <p class="lead">
-        Ripple Case is an interdisciplinary project developed through the Crocker Fellowship,
-        an innovation and commercialization program. The project has evolved through several
-        concepts, including discreet communication between a parent and a deaf child, and its
-        current focus: helping hearing-aid users adapt to overstimulating audio environments.
+        Ripple Case is an interdisciplinary project developed through the <a href="https://crockerinnovationfellows.com/" target="_blank">Crocker Fellowship</a>,
+        an entrepreneurial innovation and commercialization program. The project has evolved through several
+        concepts, including discreet communication between a parent and a deaf child and eye-tracking glasses. Its
+        current interation: helping hearing-aid users adapt to overstimulating audio environments.
       </p>
       <p>
-        The current concept uses a microphone array and a connected device to help improve
-        environmental awareness and listening experiences for people with hearing loss. The work
+        The current concept uses a microphone array, raspberry pi, and LE Audio module to amplify sound coming from the direction the device is pointed in. This helps those with hearing loss to hear 
+        the people they really want to. The work
         combines hardware prototyping, embedded systems, software development, and product design.
       </p>
       <figure>
@@ -396,11 +394,8 @@
       <h2>Custom Drone</h2>
       <p class="lead">
         This is a personal engineering project I began as a birthday and Christmas present for
-        my teenage brothers-in-law. The project is currently in its early design stage.
-      </p>
-      <p>
-        I am developing the remote controller and drone electronics, working through the initial
-        schematics and system concept before moving into implementation.
+        my teenage brothers-in-law. With the help of AI, I designed the schematic, specced the necessary parts, and soldered the components. I am currently in the process of coding the firmware for the device.
+        The drone uses a knock-off SpeedyBee ESC and Flight Controller, connected via UART to a XIAO ESP32-C3 that communicates with a handheld controller via ESP-NOW for remote control.
       </p>
       <div class="gallery">
         <figure>
@@ -414,6 +409,10 @@
         <figure>
           <img src="quad-render.png" alt="Concept render of the custom quadcopter">
           <figcaption>Concept render of the drone.</figcaption>
+        </figure>
+        <figure>
+          <img src="IMG_2481.jpeg" />
+          <figcaption>Current stage of development</figcaption>
         </figure>
       </div>
     </section>
@@ -444,11 +443,11 @@
       <h2>Design Journey and Portfolio Reflection</h2>
       <h3>What I can do now</h3>
       <p>
-        At the beginning of the semester, I had less experience taking an analog circuit from
-        an initial design through simulation, physical prototyping, measurement, and PCB layout.
-        Through EC EN 340, I have developed a more complete design process. I can analyze and
-        simulate filter and amplifier circuits, build and test physical prototypes, use
-        experimental measurements to characterize components, and translate a circuit schematic
+        At the beginning of the semester, I had no experience taking an analog circuit from
+        an initial design through simulation, physical prototyping, measurement, and PCB layout. I didn't even really understand how an Op Amp worked or how filters worked. 
+        Through EC EN 340, I have developed a more complete analog circuit design process. Given a set of design parameters, I can analyze and
+        simulate filter and amplifier circuits, build and test physical prototypes, use test bench tools to make
+        experimental measurements and characterize components, and translate a circuit schematic
         into a PCB layout in KiCad.
       </p>
       <p>
@@ -458,21 +457,14 @@
       </p>
       <h3>How this portfolio was revised</h3>
       <p>
-        This revision organizes the portfolio around a professional introduction, clear project
-        navigation, and selected engineering artifacts. The EC EN 340 work is now presented as
-        a progression from circuit design and simulation to breadboard testing, transmitter
-        development, diode characterization, and PCB design. Each artifact identifies the
-        engineering problem, my contribution, the result or current status, and the skills it
-        demonstrates. Captions and supporting images provide evidence of the design process. This checkpoint
-        leveraged AI in order to easily create a professional profile. The previous checkpoint was used
-        as a template/layout and additional information was added for each artifact and project.
+        This revision slightly revised the introduction, added a new artifact, and clarified my development journey. I clarified what role I would ideally have and the EE skills I've developed.
+        Additionally, I added a section about the final PCB design and testing. This checkpoint
+        leveraged AI (ChatGPT) in order to easily create a professional profile. The previous checkpoint was used
+        as a solid baseline for future portfolio creation, migrating my profile from a simple document to an interactive website.
       </p>
       <h3>What I would improve next</h3>
       <p>
-        The next step is to solder and test the fabricated PCB, document its measured performance,
-        and compare the results with the original simulations. I would also like to complete a
-        measured-versus-theoretical receiver frequency-response comparison once the input and
-        output measurement files have been identified.
+        Build the laser tag gun, report results on beta testing the new Ripple Box, and complete the drone project.
       </p>
     </section>
   </main>
