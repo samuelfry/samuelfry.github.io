@@ -43,6 +43,11 @@
     }
     h1, h2, h3 { line-height: 1.2; }
     .site-header h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: -.04em; }
+    .profile-image {
+      display: block; width: 136px; height: 136px; margin: 18px 0 10px;
+      object-fit: cover; object-position: center; border: 3px solid rgba(255,255,255,.8);
+      border-radius: 50%;
+    }
     .role { margin: 10px 0 18px; color: #c9d9df; font-size: 1.15rem; }
     .intro { max-width: 820px; margin: 0; color: #edf3f5; font-size: 1.04rem; }
     .contact { margin: 20px 0 0; color: #d2e2e5; font-size: .95rem; }
@@ -99,6 +104,7 @@
     footer { border-top: 1px solid var(--line); padding: 24px 0 38px; color: var(--muted); font-size: .9rem; }
     @media (max-width: 600px) {
       .site-header { padding: 46px 0 38px; }
+      .profile-image { width: 112px; height: 112px; }
       .header-inner, main, .nav-inner, footer { width: min(100% - 28px, var(--max)); }
       .nav-inner { gap: 7px 15px; }
       .nav-inner a { font-size: .83rem; }
@@ -111,7 +117,7 @@
     <div class="header-inner">
       <p class="eyebrow">Electrical Engineering Portfolio</p>
       <h1>Samuel Fry</h1>
-      <img src="IMG_2046.JPG" />
+      <img class="profile-image" src="IMG_2046.JPG" alt="Portrait of Samuel Fry">
       <p class="role">Electrical Engineering Student | Brigham Young University</p>
       <p class="contact">Contact: <a href="mailto:frysamuel6@gmail.com">frysamuel6@gmail.com</a> | (907) 795-5051</p>
     </div>
@@ -223,7 +229,7 @@
             <figcaption>Receiver breadboard implementation.</figcaption>
           </figure>
           <figure>
-            <img src="Receiver output — FFT magnitude spectrum.png" />
+            <img src="Receiver output — FFT magnitude spectrum.png" alt="Receiver output FFT magnitude spectrum">
             <figcaption>Receiver board real frequency response.</figcaption>
           </figure>
         </div>
@@ -258,7 +264,7 @@
             <figcaption>Prototype board used during circuit development.</figcaption>
           </figure>
           <figure>
-            <img src="Transmitter output — FFT magnitude spectrum.png" />
+            <img src="Transmitter output — FFT magnitude spectrum.png" alt="Transmitter output FFT magnitude spectrum">
             <figcaption>Frequency output transmitter test.</figcaption>
           </figure>
         </div>
@@ -355,11 +361,45 @@
         <div class="note">
           <strong>Current status:</strong> The first PCB revision has been fabricated and received.
           It has not yet been populated or electrically tested, so its final performance and any
-          required revisions are not yet known.
+          required revisions are not yet known. This note records the earlier checkpoint; see Artifact 6
+          for the completed assembly and test results.
         </div>
       </article>
       <article class="artifact" id="final-design">
-        <p><b>Add information for the final soldering of components, testing, and hardware debugging.</b></p>
+        <h3>Artifact 6: Final PCB assembly, testing, and hardware debugging</h3>
+        <div class="meta-grid">
+          <div class="meta"><strong>Problem</strong><span>Transfer the breadboard receiver and transmitter designs onto the fabricated PCB and verify both circuits.</span></div>
+          <div class="meta"><strong>Contribution</strong><span>Transferred the components from the breadboard design to the PCB, following the Qucs-S schematic, KiCad schematic, and PCB 3D model. Soldered every component and tested the receiver and transmitter.</span></div>
+          <div class="meta"><strong>Result</strong><span>The receiver worked on the first test. The transmitter initially produced too little current; replacing the too-high RESET-pin sense resistance with a 1.2 kΩ resistor produced the correct current.</span></div>
+          <div class="meta"><strong>Demonstrates</strong><span>PCB assembly, circuit testing, current adjustment, and methodical hardware debugging.</span></div>
+        </div>
+        <p>
+          I started by transferring the components from the breadboard design to the PCB, using the
+          Qucs-S and KiCad schematics and the PCB 3D model as references. After soldering every
+          component, we tested both the receiver and transmitter. The receiver worked on the first
+          test, while the transmitter did not initially output enough current.
+        </p>
+        <p>
+          The transmitter current is set by the resistance sensed at the RESET pin: a lower resistance
+          produces higher current. The first replacement resistance was still too high, so we used a
+          1.2 kΩ resistor, which produced the correct current. This experience taught me that careful,
+          methodical design and implementation are the best defense against difficult hardware
+          debugging; hastiness is not rewarded.
+        </p>
+        <div class="gallery">
+          <figure>
+            <img src="lab3_frequency_response_interpolated.png" alt="Lab 3 interpolated frequency-response plot with measured voltage peaks">
+            <figcaption>Lab 3 interpolated frequency-response measurements.</figcaption>
+          </figure>
+          <figure>
+            <img src="lab4_frequency_response_interpolated.png" alt="Lab 4 interpolated frequency-response plot with measured voltage peaks">
+            <figcaption>Lab 4 interpolated frequency-response measurements.</figcaption>
+          </figure>
+          <figure>
+            <img src="IMG_2464.jpeg" alt="Populated receiver and transmitter PCB after soldering">
+            <figcaption>Completed PCB assembly after soldering all components.</figcaption>
+          </figure>
+        </div>
       </article>
     </section>
 
@@ -367,7 +407,7 @@
       <p class="section-kicker">03 / Crocker Innovation Fellowship project</p>
       <h2>Ripple Case</h2>
       <p class="lead">
-        Ripple Case is an interdisciplinary project developed through the <a href="https://crockerinnovationfellows.com/" target="_blank">Crocker Fellowship</a>,
+        Ripple Case is an interdisciplinary project developed through the <a href="https://crockerinnovationfellows.com/" target="_blank" rel="noopener noreferrer">Crocker Fellowship</a>,
         an entrepreneurial innovation and commercialization program. The project has evolved through several
         concepts, including discreet communication between a parent and a deaf child and eye-tracking glasses. Its
         current interation: helping hearing-aid users adapt to overstimulating audio environments.
@@ -411,7 +451,7 @@
           <figcaption>Concept render of the drone.</figcaption>
         </figure>
         <figure>
-          <img src="IMG_2481.jpeg" />
+          <img src="IMG_2481.jpeg" alt="Current stage of drone development">
           <figcaption>Current stage of development</figcaption>
         </figure>
       </div>
